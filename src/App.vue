@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { invoke } from '@tauri-apps/api/core';
+import Coin from './components/Coin.vue';
 
-const flipping = ref(false)
-const coin = ref<number>(0)
+const flipping = ref<boolean>(false)
+const face = ref<number>(0)
 
 async function handle() {
   flipping.value = true;
   const result = await invoke("flip") as number;
 
   setTimeout(function () {
-    coin.value = result;
+    face.value = result;
     flipping.value = false
-  }, 500)
+  }, 1000)
 }
 </script>
 
@@ -22,14 +23,16 @@ async function handle() {
     <h2>La pièce ne ment jamais</h2>
 
     <button @click="handle">
-      <div :class="[flipping ? 'flip' : '', 'coin']">
-        <p>{{coin ? 'Pile' : 'Face'}}</p>
+      <div class="w-full">
+        <Coin :face="face" :flipping="flipping" />
       </div>
     </button>
+
+
   </main>
 </template>
 
-<style scoped>
+<style>
 * {
   -webkit-tap-highlight-color: transparent;
 }
@@ -51,24 +54,8 @@ h1, h2, .coin {
   gap: 2rem;
 }
 
-.coin {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  font-size: 2rem;
-  transition: transform 1.5s ease;
-  background: radial-gradient(circle at 30% 30%, #f0f0f0, #b0b0b0 60%, #808080 100%);
-  border: 4px solid #d0d0d0;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 4px 6px rgba(255,255,255,0.3);
-  text-shadow: 1px 1px 2px rgba(255,255,255,0.6);
-}
-
-.coin.flip {
-  transform: rotateX(1440deg);
+.w-full {
+  width: 100%;
 }
 
 button {
@@ -77,7 +64,6 @@ button {
   font-size: 1rem;
   border-radius: 0.5rem;
   cursor: pointer;
-  transition: all 0.2s;
   background-color: transparent;
 }
 
