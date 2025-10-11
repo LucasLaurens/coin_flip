@@ -66,6 +66,7 @@ const { face = 0, flipping = false } = defineProps<{
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
 .container {

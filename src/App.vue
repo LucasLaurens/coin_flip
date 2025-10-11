@@ -23,7 +23,7 @@ async function handle() {
     <h2>La pièce ne ment jamais</h2>
 
     <button @click="handle">
-      <div class="w-full">
+      <div class="full-box">
         <Coin :face="face" :flipping="flipping" />
       </div>
     </button>
@@ -54,7 +54,8 @@ h1, h2, .coin {
   gap: 2rem;
 }
 
-.w-full {
+.full-box {
+  height: 100%;
   width: 100%;
 }
 
@@ -65,6 +66,8 @@ button {
   border-radius: 0.5rem;
   cursor: pointer;
   background-color: transparent;
+  height: 15em;
+  width: 100%;
 }
 
 button:focus {
